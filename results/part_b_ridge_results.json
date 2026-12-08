@@ -1,0 +1,1349 @@
+{
+  "n_train": 400,
+  "n_test": 100,
+  "whisper_model": "openai/whisper-small",
+  "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+  "whisper_probe_mean768_acc": 1.0,
+  "whisper_probe_chunks3072_acc": 1.0,
+  "best_layer": 12,
+  "best_lambda": 50.0,
+  "k_slots": 8,
+  "layer_sweep": [
+    {
+      "layer": 0,
+      "opt_lambda": 300.0,
+      "anisotropy": 0.6703604459762573,
+      "zs_proto_acc": 1.0,
+      "zs_proto_acc_mean768": 1.0,
+      "zs_proto_acc_shuffled": 0.23,
+      "loco_unseen_cat_acc": 0.01,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.05,
+        "chord_triad": 0.0,
+        "siren_doppler": 0.0,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": 0.01373183256946504,
+      "centered_cos": 0.9377479553222656,
+      "raw_cos": 0.9811388254165649,
+      "shuffled_centered_cos": 0.02724374830722809,
+      "test_r2": 0.8861071251681686,
+      "retrieval_r1": 0.31,
+      "retrieval_r5": 0.88,
+      "retrieval_cat_acc": 1.0
+    },
+    {
+      "layer": 4,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.9991823434829712,
+      "zs_proto_acc": 0.65,
+      "zs_proto_acc_mean768": 0.65,
+      "zs_proto_acc_shuffled": 0.25,
+      "loco_unseen_cat_acc": 0.18,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.05,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.014936915040016175,
+      "centered_cos": 0.9800872206687927,
+      "raw_cos": 0.9999880194664001,
+      "shuffled_centered_cos": 0.14226512610912323,
+      "test_r2": 0.9830944637763336,
+      "retrieval_r1": 0.45,
+      "retrieval_r5": 0.94,
+      "retrieval_cat_acc": 0.98
+    },
+    {
+      "layer": 8,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.9992244243621826,
+      "zs_proto_acc": 0.64,
+      "zs_proto_acc_mean768": 0.64,
+      "zs_proto_acc_shuffled": 0.22,
+      "loco_unseen_cat_acc": 0.19,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.1,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.015478233993053436,
+      "centered_cos": 0.9787174463272095,
+      "raw_cos": 0.9999831318855286,
+      "shuffled_centered_cos": 0.14328809082508087,
+      "test_r2": 0.9837228604240433,
+      "retrieval_r1": 0.54,
+      "retrieval_r5": 0.95,
+      "retrieval_cat_acc": 0.98
+    },
+    {
+      "layer": 12,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.998844563961029,
+      "zs_proto_acc": 0.64,
+      "zs_proto_acc_mean768": 0.64,
+      "zs_proto_acc_shuffled": 0.21,
+      "loco_unseen_cat_acc": 0.2,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.15,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.01741987615823746,
+      "centered_cos": 0.9804319143295288,
+      "raw_cos": 0.999981164932251,
+      "shuffled_centered_cos": 0.14250868558883667,
+      "test_r2": 0.9836734015716021,
+      "retrieval_r1": 0.53,
+      "retrieval_r5": 0.93,
+      "retrieval_cat_acc": 0.98
+    },
+    {
+      "layer": 14,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.9987848401069641,
+      "zs_proto_acc": 0.64,
+      "zs_proto_acc_mean768": 0.64,
+      "zs_proto_acc_shuffled": 0.24,
+      "loco_unseen_cat_acc": 0.2,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.15,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.017034287750720977,
+      "centered_cos": 0.9812352061271667,
+      "raw_cos": 0.9999793767929077,
+      "shuffled_centered_cos": 0.14255182445049286,
+      "test_r2": 0.9836986061319566,
+      "retrieval_r1": 0.52,
+      "retrieval_r5": 0.94,
+      "retrieval_cat_acc": 0.98
+    },
+    {
+      "layer": 16,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.998701810836792,
+      "zs_proto_acc": 0.64,
+      "zs_proto_acc_mean768": 0.64,
+      "zs_proto_acc_shuffled": 0.23,
+      "loco_unseen_cat_acc": 0.21000000000000002,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.2,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.019134175777435303,
+      "centered_cos": 0.9819737076759338,
+      "raw_cos": 0.9999775886535645,
+      "shuffled_centered_cos": 0.14341169595718384,
+      "test_r2": 0.9837627905386066,
+      "retrieval_r1": 0.53,
+      "retrieval_r5": 0.93,
+      "retrieval_cat_acc": 0.99
+    },
+    {
+      "layer": 20,
+      "opt_lambda": 50.0,
+      "anisotropy": 0.9980525374412537,
+      "zs_proto_acc": 0.64,
+      "zs_proto_acc_mean768": 0.64,
+      "zs_proto_acc_shuffled": 0.23,
+      "loco_unseen_cat_acc": 0.21000000000000002,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.7,
+        "siren_doppler": 0.15,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.05
+      },
+      "loco_centered_cos": -0.02672327160835266,
+      "centered_cos": 0.9845388531684875,
+      "raw_cos": 0.9999691247940063,
+      "shuffled_centered_cos": 0.14583078026771545,
+      "test_r2": 0.9835872249374679,
+      "retrieval_r1": 0.55,
+      "retrieval_r5": 0.93,
+      "retrieval_cat_acc": 0.99
+    },
+    {
+      "layer": 24,
+      "opt_lambda": 100.0,
+      "anisotropy": 0.9903690814971924,
+      "zs_proto_acc": 0.76,
+      "zs_proto_acc_mean768": 0.76,
+      "zs_proto_acc_shuffled": 0.27,
+      "loco_unseen_cat_acc": 0.13999999999999999,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.15,
+        "chord_triad": 0.45,
+        "siren_doppler": 0.1,
+        "vowel_formant": 0.0,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": -0.0402762234210968,
+      "centered_cos": 0.986112117767334,
+      "raw_cos": 0.9998293519020081,
+      "shuffled_centered_cos": 0.14612796902656555,
+      "test_r2": 0.980149769377918,
+      "retrieval_r1": 0.52,
+      "retrieval_r5": 0.99,
+      "retrieval_cat_acc": 1.0
+    },
+    {
+      "layer": 28,
+      "opt_lambda": 100.0,
+      "anisotropy": 0.8928801417350769,
+      "zs_proto_acc": 1.0,
+      "zs_proto_acc_mean768": 1.0,
+      "zs_proto_acc_shuffled": 0.25,
+      "loco_unseen_cat_acc": 0.04,
+      "loco_per_cat_acc": {
+        "pure_tone_octave": 0.0,
+        "chord_triad": 0.0,
+        "siren_doppler": 0.05,
+        "vowel_formant": 0.15,
+        "percussion_rhythm": 0.0
+      },
+      "loco_centered_cos": 0.004357507405802608,
+      "centered_cos": 0.9868847131729126,
+      "raw_cos": 0.9986127614974976,
+      "shuffled_centered_cos": 0.10172553360462189,
+      "test_r2": 0.9720643866204437,
+      "retrieval_r1": 0.38,
+      "retrieval_r5": 0.97,
+      "retrieval_cat_acc": 1.0
+    }
+  ],
+  "lambda_sweep_layer14": [
+    {
+      "lambda": 10.0,
+      "cv_centered_cos": 0.9664040088653565,
+      "test_centered_cos": 0.9854159355163574,
+      "zs_proto_acc": 0.64
+    },
+    {
+      "lambda": 50.0,
+      "cv_centered_cos": 0.9723512411117554,
+      "test_centered_cos": 0.9812352061271667,
+      "zs_proto_acc": 0.64
+    },
+    {
+      "lambda": 100.0,
+      "cv_centered_cos": 0.9717113852500916,
+      "test_centered_cos": 0.978028416633606,
+      "zs_proto_acc": 0.64
+    },
+    {
+      "lambda": 300.0,
+      "cv_centered_cos": 0.9678483843803406,
+      "test_centered_cos": 0.9722868204116821,
+      "zs_proto_acc": 0.64
+    },
+    {
+      "lambda": 1000.0,
+      "cv_centered_cos": 0.951548957824707,
+      "test_centered_cos": 0.9671295881271362,
+      "zs_proto_acc": 0.65
+    },
+    {
+      "lambda": 3000.0,
+      "cv_centered_cos": 0.9250658512115478,
+      "test_centered_cos": 0.9410154223442078,
+      "zs_proto_acc": 0.66
+    },
+    {
+      "lambda": 10000.0,
+      "cv_centered_cos": 0.9022385120391846,
+      "test_centered_cos": 0.9169237613677979,
+      "zs_proto_acc": 0.71
+    }
+  ],
+  "hook_injection_gen_acc": 0.82,
+  "hook_injection_shuf_acc": 0.35,
+  "per_category": {
+    "pure_tone_octave": {
+      "whisper_linear_probe_acc": 1.0,
+      "ridge_zs_proto_acc": 0.2,
+      "ridge_hook_gen_acc": 1.0,
+      "loco_unseen_cat_acc": 0.15
+    },
+    "chord_triad": {
+      "whisper_linear_probe_acc": 1.0,
+      "ridge_zs_proto_acc": 1.0,
+      "ridge_hook_gen_acc": 0.15,
+      "loco_unseen_cat_acc": 0.7
+    },
+    "siren_doppler": {
+      "whisper_linear_probe_acc": 1.0,
+      "ridge_zs_proto_acc": 1.0,
+      "ridge_hook_gen_acc": 1.0,
+      "loco_unseen_cat_acc": 0.15
+    },
+    "vowel_formant": {
+      "whisper_linear_probe_acc": 1.0,
+      "ridge_zs_proto_acc": 1.0,
+      "ridge_hook_gen_acc": 1.0,
+      "loco_unseen_cat_acc": 0.0
+    },
+    "percussion_rhythm": {
+      "whisper_linear_probe_acc": 1.0,
+      "ridge_zs_proto_acc": 0.0,
+      "ridge_hook_gen_acc": 0.95,
+      "loco_unseen_cat_acc": 0.0
+    }
+  },
+  "zs_proto_confusion_matrix": [
+    [
+      4,
+      14,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0
+    ]
+  ],
+  "sample_captions": [
+    {
+      "id": "b_pure_tone_octave_080",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 373 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_081",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1414 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is within an octave range, suggesting"
+    },
+    {
+      "id": "b_pure_tone_octave_082",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 529 Hz and 1059 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific note within an octave, without any additional harmonics or noise. This indicates a pure tone at"
+    },
+    {
+      "id": "b_pure_tone_octave_083",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 251 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_084",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1670 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is within an octave range, suggesting"
+    },
+    {
+      "id": "b_pure_tone_octave_085",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 962 Hz and 1924 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that spans across an octave, indicating a pure tone with frequencies doubling from the lowest to the highest note within the octave range"
+    },
+    {
+      "id": "b_pure_tone_octave_086",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 231 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_087",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1343 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is part of an octave, which"
+    },
+    {
+      "id": "b_pure_tone_octave_088",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 669 Hz and 1338 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific note within an octave, without any additional harmonics or noise. This indicates a pure tone at"
+    },
+    {
+      "id": "b_pure_tone_octave_089",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 588 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. Additionally, the tone appears to be"
+    },
+    {
+      "id": "b_pure_tone_octave_090",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 2130 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that corresponds to a specific octave, indicating it is a pure tone with no additional harmonics or noise. There are"
+    },
+    {
+      "id": "b_pure_tone_octave_091",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 274 Hz and 548 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific musical octave without any additional harmonics or noise, indicating it's a pure tone. The tone"
+    },
+    {
+      "id": "b_pure_tone_octave_092",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 326 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It sounds like a single, steady pitch without any variation in frequency or amplitude, indicating it's a pure tone. Additionally, the tone seems to span across different"
+    },
+    {
+      "id": "b_pure_tone_octave_093",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1348 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that spans across different octaves, creating a series of pure tones each occupying a distinct octave. There are no additional"
+    },
+    {
+      "id": "b_pure_tone_octave_094",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 517 Hz and 1033 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that spans across an octave, indicating a pure tone with a frequency doubling from one note to the next. There is no"
+    },
+    {
+      "id": "b_pure_tone_octave_095",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 521 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_096",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1904 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that spans across different octaves, creating a series of pure tones each occupying a distinct octave. There are no additional"
+    },
+    {
+      "id": "b_pure_tone_octave_097",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 803 Hz and 1606 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that remains constant in frequency, indicating it's a pure tone. Additionally, the tone is within the range of an"
+    },
+    {
+      "id": "b_pure_tone_octave_098",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 281 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that represents a specific octave in the musical scale. There are no variations in pitch, volume, or additional sounds, which"
+    },
+    {
+      "id": "b_pure_tone_octave_099",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1129 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is consistent across the entire duration,"
+    },
+    {
+      "id": "b_chord_triad_080",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E5 major triad chord around 647 Hz.",
+      "pred_category": "chord_triad",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a chord_triad. Specifically, it sounds like a sustained E5 triad, which consists of the notes E5 (root), G#5 (major third), and B5 (perfect"
+    },
+    {
+      "id": "b_chord_triad_081",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained C5 minor triad chord around 525 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific pitch corresponds to C"
+    },
+    {
+      "id": "b_chord_triad_082",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E4 major triad chord around 335 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific note appears to be"
+    },
+    {
+      "id": "b_chord_triad_083",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E5 minor triad chord around 659 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it's a pure tone within a specific octave. There are"
+    },
+    {
+      "id": "b_chord_triad_084",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained G4 major triad chord around 394 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch that corresponds to the musical note G4, which is part of the fourth octave in Western music. There are no"
+    }
+  ],
+  "all_hook_captions": [
+    {
+      "id": "b_pure_tone_octave_080",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 373 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_081",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1414 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is within an octave range, suggesting"
+    },
+    {
+      "id": "b_pure_tone_octave_082",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 529 Hz and 1059 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific note within an octave, without any additional harmonics or noise. This indicates a pure tone at"
+    },
+    {
+      "id": "b_pure_tone_octave_083",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 251 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_084",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1670 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is within an octave range, suggesting"
+    },
+    {
+      "id": "b_pure_tone_octave_085",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 962 Hz and 1924 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that spans across an octave, indicating a pure tone with frequencies doubling from the lowest to the highest note within the octave range"
+    },
+    {
+      "id": "b_pure_tone_octave_086",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 231 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_087",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1343 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is part of an octave, which"
+    },
+    {
+      "id": "b_pure_tone_octave_088",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 669 Hz and 1338 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific note within an octave, without any additional harmonics or noise. This indicates a pure tone at"
+    },
+    {
+      "id": "b_pure_tone_octave_089",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 588 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. Additionally, the tone appears to be"
+    },
+    {
+      "id": "b_pure_tone_octave_090",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 2130 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that corresponds to a specific octave, indicating it is a pure tone with no additional harmonics or noise. There are"
+    },
+    {
+      "id": "b_pure_tone_octave_091",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 274 Hz and 548 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that represents a specific musical octave without any additional harmonics or noise, indicating it's a pure tone. The tone"
+    },
+    {
+      "id": "b_pure_tone_octave_092",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 326 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It sounds like a single, steady pitch without any variation in frequency or amplitude, indicating it's a pure tone. Additionally, the tone seems to span across different"
+    },
+    {
+      "id": "b_pure_tone_octave_093",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1348 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that spans across different octaves, creating a series of pure tones each occupying a distinct octave. There are no additional"
+    },
+    {
+      "id": "b_pure_tone_octave_094",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 517 Hz and 1033 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that spans across an octave, indicating a pure tone with a frequency doubling from one note to the next. There is no"
+    },
+    {
+      "id": "b_pure_tone_octave_095",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 521 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. Additionally, the tone appears to be within an"
+    },
+    {
+      "id": "b_pure_tone_octave_096",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1904 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a steady, unchanging tone that spans across different octaves, creating a series of pure tones each occupying a distinct octave. There are no additional"
+    },
+    {
+      "id": "b_pure_tone_octave_097",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: An octave pair at 803 Hz and 1606 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, steady pitch that remains constant in frequency, indicating it's a pure tone. Additionally, the tone is within the range of an"
+    },
+    {
+      "id": "b_pure_tone_octave_098",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A harmonic overtone series with fundamental 281 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch that represents a specific octave in the musical scale. There are no variations in pitch, volume, or additional sounds, which"
+    },
+    {
+      "id": "b_pure_tone_octave_099",
+      "gt_category": "pure_tone_octave",
+      "gt_caption": "pure_tone_octave: A steady pure sine tone at 1129 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. It consists of a single, steady pitch without any variation in frequency or amplitude, indicating it is a pure tone. The tone is consistent across the entire duration,"
+    },
+    {
+      "id": "b_chord_triad_080",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E5 major triad chord around 647 Hz.",
+      "pred_category": "chord_triad",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a chord_triad. Specifically, it sounds like a sustained E5 triad, which consists of the notes E5 (root), G#5 (major third), and B5 (perfect"
+    },
+    {
+      "id": "b_chord_triad_081",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained C5 minor triad chord around 525 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific pitch corresponds to C"
+    },
+    {
+      "id": "b_chord_triad_082",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E4 major triad chord around 335 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific note appears to be"
+    },
+    {
+      "id": "b_chord_triad_083",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E5 minor triad chord around 659 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it's a pure tone within a specific octave. There are"
+    },
+    {
+      "id": "b_chord_triad_084",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained G4 major triad chord around 394 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch that corresponds to the musical note G4, which is part of the fourth octave in Western music. There are no"
+    },
+    {
+      "id": "b_chord_triad_085",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained B4 minor triad chord around 493 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the B4 frequency, which is part of the fourth octave of the B note in music. There's no"
+    },
+    {
+      "id": "b_chord_triad_086",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained G5 major triad chord around 769 Hz.",
+      "pred_category": "chord_triad",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a chord_triad. Specifically, it sounds like a sustained G5 triad, which consists of the notes G, B, and D. This is a common musical interval structure that forms the"
+    },
+    {
+      "id": "b_chord_triad_087",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained A4 minor triad chord around 445 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the A4 frequency, which is the standard tuning pitch for musical instruments. There is no harmonic content or variation"
+    },
+    {
+      "id": "b_chord_triad_088",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained D4 major triad chord around 289 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the D4 frequency, which is a clear and steady tone without any harmonic overtones or variations in pitch."
+    },
+    {
+      "id": "b_chord_triad_089",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained G5 minor triad chord around 798 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific tone corresponds to the"
+    },
+    {
+      "id": "b_chord_triad_090",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained B4 major triad chord around 499 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the B4 frequency, which corresponds to the note B4 (B above middle C) in musical notation."
+    },
+    {
+      "id": "b_chord_triad_091",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained B4 minor triad chord around 484 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the B4 frequency, which is part of the fourth octave of the B note in music. There's no"
+    },
+    {
+      "id": "b_chord_triad_092",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained B4 major triad chord around 487 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the B4 frequency, which is part of the fourth octave of the B note in music. There's no"
+    },
+    {
+      "id": "b_chord_triad_093",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E5 minor triad chord around 657 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the E5 frequency, which is the fifth octave of the E note on a piano. There's no harmonic"
+    },
+    {
+      "id": "b_chord_triad_094",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained G4 major triad chord around 386 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a chord_triad. Specifically, it sounds like a sustained G major triad, with the notes G4, B4, and D5 resonating together. This creates a harmonic and conson"
+    },
+    {
+      "id": "b_chord_triad_095",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained A4 minor triad chord around 435 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the A4 frequency, which is the standard tuning pitch for musical instruments. There is no harmonic content or variation"
+    },
+    {
+      "id": "b_chord_triad_096",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained F4 major triad chord around 354 Hz.",
+      "pred_category": "chord_triad",
+      "correct": true,
+      "generated_caption": "The audio is categorized as a chord_triad. Specifically, it sounds like a sustained F major triad, with the notes F4, A4, and C5 resonating together. There's no noticeable change in"
+    },
+    {
+      "id": "b_chord_triad_097",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained E4 minor triad chord around 328 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it is a pure tone. The specific pitch matches the note"
+    },
+    {
+      "id": "b_chord_triad_098",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained F4 major triad chord around 344 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch without any harmonic overtones or variations in frequency, indicating it's a pure tone within a specific octave. In this"
+    },
+    {
+      "id": "b_chord_triad_099",
+      "gt_category": "chord_triad",
+      "gt_caption": "chord_triad: A sustained A4 minor triad chord around 435 Hz.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as a pure_tone_octave. What I hear is a single, sustained pitch at the A4 frequency, which is the standard tuning pitch for musical instruments. There is no harmonic content or variation"
+    },
+    {
+      "id": "b_siren_doppler_080",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1909 Hz to 453 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_081",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear falling chirp from 1414 Hz to 578 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_082",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 612 Hz and 2195 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_083",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1731 Hz to 917 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_084",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear rising chirp from 806 Hz to 1608 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_085",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 618 Hz and 1651 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_086",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1305 Hz to 613 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It features a sound similar to a siren with a Doppler effect, indicating that the source of the sound is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_087",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear rising chirp from 643 Hz to 1889 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_088",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 838 Hz and 1734 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_089",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1838 Hz to 613 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_090",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear rising chirp from 776 Hz to 1882 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_091",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 537 Hz and 1838 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_092",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1935 Hz to 595 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_093",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear rising chirp from 328 Hz to 1881 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_094",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 406 Hz and 1925 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_095",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 1498 Hz to 449 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_096",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear falling chirp from 1426 Hz to 683 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_097",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: An oscillating siren sweeping between 513 Hz and 1700 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_098",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A Doppler pass-by dropping from 2146 Hz to 736 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_siren_doppler_099",
+      "gt_category": "siren_doppler",
+      "gt_caption": "siren_doppler: A linear rising chirp from 735 Hz to 1901 Hz.",
+      "pred_category": "siren_doppler",
+      "correct": true,
+      "generated_caption": "The audio is categorized as siren_doppler. It sounds like a siren with a Doppler effect, which is commonly heard when an ambulance or police car is moving towards and then away from the listener, causing"
+    },
+    {
+      "id": "b_vowel_formant_080",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /a/ with formants F1=713 Hz and F2=1065 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_081",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /i/ with formants F1=255 Hz and F2=2162 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant audio. Vowel formants are the resonant frequencies that give human speech its"
+    },
+    {
+      "id": "b_vowel_formant_082",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /u/ with formants F1=320 Hz and F2=927 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_083",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /e/ with formants F1=554 Hz and F2=1923 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_084",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /o/ with formants F1=585 Hz and F2=862 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_085",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /a/ with formants F1=802 Hz and F2=1197 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_086",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /i/ with formants F1=261 Hz and F2=2212 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_087",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /u/ with formants F1=286 Hz and F2=828 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_088",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /e/ with formants F1=504 Hz and F2=1750 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_089",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /o/ with formants F1=542 Hz and F2=799 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_090",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /a/ with formants F1=703 Hz and F2=1049 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_091",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /i/ with formants F1=257 Hz and F2=2176 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_092",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /u/ with formants F1=287 Hz and F2=834 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant audio. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_093",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /e/ with formants F1=522 Hz and F2=1811 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_094",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /o/ with formants F1=611 Hz and F2=900 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_095",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /a/ with formants F1=796 Hz and F2=1188 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_096",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /i/ with formants F1=264 Hz and F2=2242 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_097",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /u/ with formants F1=285 Hz and F2=828 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_098",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /e/ with formants F1=585 Hz and F2=2031 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant sounds. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_vowel_formant_099",
+      "gt_category": "vowel_formant",
+      "gt_caption": "vowel_formant: A sustained spoken vowel /o/ with formants F1=597 Hz and F2=880 Hz.",
+      "pred_category": "vowel_formant",
+      "correct": true,
+      "generated_caption": "The category for the given audio is vowel_formant. The audio consists of a sustained spoken vowel sound, which is characteristic of vowel formant audio. Vowel formants are the resonant frequencies that give vowels their distinct"
+    },
+    {
+      "id": "b_percussion_rhythm_080",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 6 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with a steady beat and varying"
+    },
+    {
+      "id": "b_percussion_rhythm_081",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 8 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds maintaining a consistent beat or tempo. There are no clear"
+    },
+    {
+      "id": "b_percussion_rhythm_082",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features an alternating pattern of a strong low-pitched sound followed by a higher-pitched sound, which resembles the rhythm of a basic drumbeat. There is no clear ton"
+    },
+    {
+      "id": "b_percussion_rhythm_083",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with emphasis on off-beat"
+    },
+    {
+      "id": "b_percussion_rhythm_084",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 5 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds maintaining a consistent beat or tempo. There are no clear"
+    },
+    {
+      "id": "b_percussion_rhythm_085",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The category for the given audio is percussion_rhythm. The sound consists of an alternating pattern between a low and high pitched percussion sound, which resembles a kick drum followed by a snare drum in a rhythmic sequence."
+    },
+    {
+      "id": "b_percussion_rhythm_086",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with emphasis on off-beat"
+    },
+    {
+      "id": "b_percussion_rhythm_087",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 3 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds creating a consistent beat or rhythm. There are no clear"
+    },
+    {
+      "id": "b_percussion_rhythm_088",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features an alternating pattern of percussive sounds that resemble a kick drum followed by a snare-like sound, creating a rhythmic sequence. This pattern repeats consistently, indicating"
+    },
+    {
+      "id": "b_percussion_rhythm_089",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 5 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with a syncopated feel"
+    },
+    {
+      "id": "b_percussion_rhythm_090",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 8 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds maintaining a consistent beat or tempo. There are no clear"
+    },
+    {
+      "id": "b_percussion_rhythm_091",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 6 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features an alternating pattern of two distinct percussive sounds, which can be interpreted as a kick drum and snare drum rhythm in a simple beat. The rhythm alternates"
+    },
+    {
+      "id": "b_percussion_rhythm_092",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with emphasis on off-beat"
+    },
+    {
+      "id": "b_percussion_rhythm_093",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 3 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern of percussion sounds, likely from instruments such as drums or cymbals, creating a consistent beat or rhythm. There are no clear tones"
+    },
+    {
+      "id": "b_percussion_rhythm_094",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features an alternating pattern of a strong low-pitched beat followed by a higher-pitched percussion sound, creating a rhythmic pattern that is characteristic of percussion instruments. This pattern"
+    },
+    {
+      "id": "b_percussion_rhythm_095",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 7 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a syncopated pattern of percussive sounds, likely from instruments such as drums or cymbals, creating a rhythmic sequence with emphasis on off-beat"
+    },
+    {
+      "id": "b_percussion_rhythm_096",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 6 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds maintaining a consistent beat or rhythm. There are no clear"
+    },
+    {
+      "id": "b_percussion_rhythm_097",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: An alternating kick and snare drum beat with 4 hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features an alternating pattern of two distinct percussive sounds, which can be interpreted as a kick drum and snare drum rhythm in a simple beat. The rhythm alternates"
+    },
+    {
+      "id": "b_percussion_rhythm_098",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A syncopated percussion pattern with 4 hits.",
+      "pred_category": "pure_tone_octave",
+      "correct": false,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern of percussion sounds, likely from instruments such as drums or cymbals, creating a syncopated beat. There's no pure tone"
+    },
+    {
+      "id": "b_percussion_rhythm_099",
+      "gt_category": "percussion_rhythm",
+      "gt_caption": "percussion_rhythm: A steady rhythmic percussion pulse with 4 broadband hits.",
+      "pred_category": "percussion_rhythm",
+      "correct": true,
+      "generated_caption": "The audio is categorized as percussion_rhythm. It features a steady, rhythmic pattern produced by percussion instruments, likely including elements of drums or other percussive sounds creating a consistent beat or rhythm. There are no pure"
+    }
+  ],
+  "total_sec": 248.46533203125
+}

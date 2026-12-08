@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background-color: #faf9f6;
+  color: #18181b;
+}
+
+.prose-serif {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+.math-box {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  background: #f4f3ee;
+  border-left: 3px solid #0072b2;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.375rem;
+  overflow-x: auto;
+}

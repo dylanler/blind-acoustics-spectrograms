@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+blog/node_modules/
+blog/dist/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc

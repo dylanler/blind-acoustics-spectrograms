@@ -1,0 +1,170 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\title{\textbf{Blind Acoustics: Probing Zero-Shot Acoustic Physics Priors in Text-Only LLMs via Griffin-Lim Spectrograms and Zero-Gradient Ridge Bridges}}
+
+\author{
+  Dylan Ler \& Autonomous Research Harness \\
+  \texttt{https://github.com/dylanler/blind-acoustics-spectrograms}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much physical acoustic structure is encoded in the weights of a purely text-trained large language model (LLM) that has never processed an audio waveform? Extending \emph{Blind Earth} from geography to acoustics, we perform a bidirectional empirical study on open-weight \texttt{Qwen2.5-Instruct} models. In \textbf{Part A (Text $\to$ Acoustics)}, we prompt text-only models across four scales (1.5B, 3B, 7B, 14B) with zero tools to emit compact $16\times 24$ magnitude spectrograms ($150\text{--}2400$\,Hz $\times 1.2$\,s) for 60 acoustic primitives spanning five physical categories, reconstruct real 16\,kHz audio via Griffin-Lim, and score physical fidelity plus blinded classifier recognition. We find that scale and physics chain-of-thought (\textsc{Physics-CoT}) unlock genuine zero-shot acoustic priors: \texttt{Qwen2.5-14B (Physics-CoT)} achieves $r_{\text{spec}} = +0.232$ ($p = 0.0002$ vs.\ random), Griffin-Lim round-trip correlation $r_{\text{GL}} = +0.248$, and $40.0\%$ blinded 5-way classifier accuracy ($2\times$ chance, $p = 0.044$; $36.7\%$ post-Griffin-Lim), with a steep physical hierarchy—strongest on pure tones/octaves ($r = +0.692$, $83.3\%$ blinded accuracy) and musical triads ($r = +0.295$, $58.3\%$), but weak on 2D diagonal sweeps ($r = +0.049$) and broadband vowel formants ($r = +0.001$ despite $304$\,Hz F1/F2 peak error). In \textbf{Part B (Acoustics $\to$ Text)}, we fit a single closed-form Ridge regression (zero gradient steps) mapping frozen \texttt{openai/whisper-small} embeddings on 500 synthetic clips into frozen \texttt{Qwen2.5-7B-Instruct} residual layers. After correcting severe mid-layer anisotropy (raw pairwise cosine $0.999$), variance-matched Layer-12 residual injection achieves \textbf{82.0\%} zero-gradient generative captioning accuracy (vs.\ $35.0\%$ shuffled) and $100.0\%$ in-subspace prototype classification at L0/L28—yet collapses to $\le 21.0\%$ under Leave-One-Category-Out (LOCO) unseen-class testing, confirming that linear bridges connect frozen modalities \emph{within}, not outside, their calibration subspace.
+\end{abstract}
+
+\section{Introduction}
+A text-only LLM never observes continuous air-pressure waveforms, short-time Fourier transforms (STFT), or cochlear filterbanks. Yet its pretraining corpus contains rich symbolic descriptions of acoustic physics: harmonic series ($f_n = n f_0$), equal-temperament chord intervals, Peterson--Barney vowel formants \citep{peterson1952control}, acoustic Doppler shifts, and rhythmic meters. Inspired by \emph{Blind Earth} \citep{ler2026blindearth} and \emph{The Return of ASCII Art} \citep{ler2026ascii}, which showed that text-only LLMs encode surprising 2D geographic and visual structure when asked to draw directly in text, we ask: \emph{do text-only LLMs encode recoverable time-frequency acoustic physics, and how does generative acoustic recall compare to zero-gradient linear alignment from a frozen audio encoder?}
+
+Recent 2026 work has explored both directions independently: symbolic spectrogram drawing for native TTS \citep{nativetts2026spectrogram,sonicplantain2026} and zero-gradient closed-form Ridge bridges connecting frozen sensory encoders into frozen LLMs \citep{constellation2026ridge}. However, skeptical analysis warns that linear connectors may fail to generalize beyond their calibration subspace \citep{linearbridges2026multimodal}, and Transformer residual streams exhibit severe anisotropy \citep{ethayarajh2019contextual,jorgensen2023improving} that can inflate uncentered cosine metrics. We therefore design a controlled, bidirectional benchmark with rigorous physical baselines, blinded classifiers, anisotropy diagnostics, and out-of-subspace (LOCO) controls.
+
+\section{Methodology}
+
+\subsection{Part A: Zero-Shot Spectrogram Drawing \& Griffin-Lim}
+We define a compact $16 \times 24$ time-frequency grid: 16 linearly spaced frequency bins centered at $f_k = 150(k+1)$\,Hz ($k=0,\dots,15$, covering $150\text{--}2400$\,Hz) and 24 time frames of $50$\,ms each ($1.20$\,s total), with integer amplitudes $0\text{--}9$. Linear $150$\,Hz spacing covers harmonics, musical chords, vowel F1/F2 formants, sirens, and broadband percussion without requiring log-table arithmetic.
+
+We construct \textbf{60 acoustic primitives} (12 per category across 5 categories): (1) \emph{Pure Tones \& Octaves} (single sines, 1:2 octaves, 1:2:3:4 harmonic series), (2) \emph{Major/Minor Triads} (prompted by musical note names such as ``C5 major triad'' without giving Hz), (3) \emph{Siren \& Doppler Sweeps} (linear chirps, sinusoidal sirens, acoustic S-curve Doppler pass-bys, V-sweeps), (4) \emph{Vowel Formants} (Klatt source-filter synthesized /a/, /i/, /u/, /e/, /o/, /ae/ and diphthongs prompted phonetically without giving formant Hz), and (5) \emph{Rhythmic Percussion} (steady pulses, accelerando/ritardando, waltz, syncopation, and kick--snare patterns).
+
+We evaluate four ungated scales of \texttt{Qwen2.5-Instruct} \citep{qwen2024qwen25} (1.5B, 3B, 7B, 14B) under greedy decoding (\texttt{do\_sample=False}) with zero tools, comparing three prompting modes: \textsc{Direct} (matrix only), \textsc{Physics-CoT} (derive frequencies/frames in 2--4 sentences before \texttt{<GRID>}), and \textsc{ASCII-Art} (10-level ramp \texttt{" .:-=+*\#\%@"}). We include three analytical controls: \textsc{Random-Uniform}, \textsc{Pink-Noise ($1/f$)}, and \textsc{Oracle-Quantized} (ground-truth audio quantized to the same $16\times 24$ integer grid).
+
+Each predicted grid $\hat{M}\in[0,1]^{16\times 24}$ is upsampled via bilinear interpolation onto a full STFT magnitude matrix ($f_s=16$\,kHz, $N_{\text{FFT}}=1024$, hop $256$) and inverted to a 16\,kHz waveform using 48 iterations of Griffin--Lim \citep{griffin1984signal}:
+\begin{equation}
+S^{(k+1)} = |S_0| \odot \exp\!\left(i \angle\,\mathrm{STFT}\!\left(\mathrm{ISTFT}(S^{(k)})\right)\right).
+\end{equation}
+We score 2D Pearson correlation ($r_{\text{spec}}$), Griffin--Lim round-trip correlation ($r_{\text{GL}}$), Spectral Convergence $\mathrm{SC} = \|S-\hat{S}\|_F/\|S\|_F$ \citep{arik2018fast}, fundamental error $|\Delta f_0|$, vowel F1/F2 MAE, sweep centroid correlation, percussion onset F1, and \textbf{Blinded Classifier Accuracy} using a logistic classifier trained \emph{exclusively} on Part B ground-truth synthetic spectrograms (99.0\% held-out accuracy; completely blind to all LLM outputs). Uncertainty is quantified via 1{,}000-resample bootstrap 95\% CIs and 5{,}000-resample paired permutation tests.
+
+\subsection{Part B: Zero-Gradient Audio-to-Text Ridge Bridge}
+We synthesize 500 16\,kHz acoustic clips (100 per category; stratified 400 train / 100 test) with randomized pitch, chord root, sweep rate, speaker formant scaling, and beat tempo, paired with text descriptions. We extract active 60-frame ($1.2$\,s at 50\,Hz) encoder states from frozen \texttt{openai/whisper-small} \citep{radford2023robust}, pooled into 4 temporal chunks ($d_a=3072$) plus a 768-dim mean ablation. We extract mean-pooled residual stream states $H^{(\ell)}\in\mathbb{R}^{400\times 3584}$ from frozen \texttt{Qwen2.5-7B-Instruct} across 9 layers $\ell \in \{0,4,8,12,14,16,20,24,28\}$.
+
+To defeat Transformer representation anisotropy \citep{ethayarajh2019contextual,jorgensen2023improving}, we fit a \textbf{mean-centered dual closed-form Ridge map} with zero backpropagation:
+\begin{equation}
+W_\ell = X^\top(X X^\top + \lambda I)^{-1}(H^{(\ell)} - \mu_\ell), \quad \hat{h}^{(\ell)} = \mu_\ell + x W_\ell,
+\end{equation}
+selecting $\lambda\in[10, 10^4]$ via 5-fold CV maximizing \emph{mean-centered} cosine similarity. We evaluate: (i) \textbf{In-Subspace Zero-Shot Prototype Classification} against 5 unseen category descriptions, (ii) \textbf{Nearest-Caption R@5}, (iii) \textbf{In-Context Variance-Matched Residual-Hook Captioning} (injecting 8 Ridge-mapped residual slots at Layer 12 into frozen \texttt{Qwen2.5-7B} during greedy decoding), (iv) a \textbf{Shuffled-Pairing Control}, and (v) a \textbf{Leave-One-Category-Out (LOCO)} out-of-subspace test fitting $W_\ell$ on 4 categories and evaluating on the unseen 5th category.
+
+\section{Results}
+
+\subsection{Part A: Scale, Physics-CoT, and the Acoustic Hierarchy}
+Table~\ref{tab:part_a} and Figure~\ref{fig:scaling} summarize Part A across all 60 primitives. \texttt{Oracle-Quantized} achieves $r_{\text{spec}}=0.998$, $r_{\text{GL}}=0.960$, and $93.3\%$ blinded accuracy ($90.0\%$ post-Griffin-Lim), confirming that the $16\times 24$ grid preserves nearly all physical category structure.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{\textbf{Part A Summary (60 acoustic primitives, 5 categories).} $r_{\text{spec}}$: 2D grid correlation; $r_{\text{GL}}$: post-Griffin-Lim audio correlation; SC: Spectral Convergence; Blind Clf: 5-way blinded classifier (chance $20\%$). Best LLM condition in \textbf{bold}.}
+\label{tab:part_a}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Condition} & \textbf{Parse} & \textbf{$r_{\text{spec}}$} & \textbf{$r_{\text{GL}}$} & \textbf{SC} & \textbf{Blind Clf (GL)} & \textbf{$f_0$ Err} & \textbf{F1/F2 Err} & \textbf{Onset F1} \\
+\midrule
+Random-Uniform & 100\% & $-0.008$ & $-0.005$ & 2.05 & 20.0\% (20.0\%) & 549\,Hz & 436\,Hz & 0.59 \\
+Pink-Noise ($1/f$) & 100\% & $+0.160$ & $+0.184$ & 1.20 & 20.0\% (20.0\%) & 487\,Hz & 523\,Hz & 0.24 \\
+\midrule
+Qwen2.5-1.5B (Direct) & 23.3\% & $+0.000$ & $+0.000$ & 1.00 & 3.3\% (3.3\%) & 1200\,Hz & --- & 0.00 \\
+Qwen2.5-3B (Direct) & 96.7\% & $+0.132$ & $+0.130$ & 2.05 & 3.3\% (3.3\%) & 852\,Hz & 523\,Hz & 0.18 \\
+Qwen2.5-7B (Direct) & 100\% & $+0.004$ & $+0.009$ & 1.02 & 23.3\% (23.3\%) & 1156\,Hz & 800\,Hz & 0.08 \\
+Qwen2.5-7B (ASCII-Art) & 60.0\% & $+0.009$ & $+0.012$ & 1.67 & 13.3\% (18.3\%) & 510\,Hz & 390\,Hz & 0.35 \\
+Qwen2.5-7B (Physics-CoT) & 100\% & $+0.057$ & $+0.064$ & 1.14 & 18.3\% (21.7\%) & 722\,Hz & 581\,Hz & 0.11 \\
+Qwen2.5-14B (Direct) & 100\% & $+0.121$ & $+0.114$ & 1.04 & 28.3\% (26.7\%) & 788\,Hz & 800\,Hz & 0.26 \\
+\textbf{Qwen2.5-14B (Physics-CoT)} & \textbf{100\%} & \textbf{+0.232} & \textbf{+0.248} & \textbf{1.23} & \textbf{40.0\% (36.7\%)} & \textbf{219\,Hz} & \textbf{304\,Hz} & \textbf{0.37} \\
+\midrule
+Oracle-Quantized (Ceiling) & 100\% & $+0.998$ & $+0.960$ & 0.06 & 93.3\% (90.0\%) & 18\,Hz & 190\,Hz & 0.96 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_part_a_scaling.png}
+\caption{\textbf{Part A scaling and prompting results (n=60, 95\% bootstrap CIs).} \texttt{Qwen2.5-14B (Physics-CoT)} significantly outperforms Random-Uniform ($p=0.0002$), 14B Direct ($p=0.0042$), and Pink-Noise ($1/f$), reaching $40.0\%$ blinded classifier accuracy ($2\times$ chance, $p=0.044$).}
+\label{fig:scaling}
+\end{figure*}
+
+Three mechanisms govern Part A performance:
+\begin{enumerate}
+\item \textbf{Zero-Grid Collapse vs.\ Physics-CoT:} Without reasoning, \texttt{Qwen2.5-7B (Direct)} collapses to mostly-zero grids ($r_{\text{spec}}=+0.004$). \textsc{Physics-CoT} significantly lifts both 7B ($p=0.037$) and 14B ($p=0.0042$), enabling 14B to compute chord note frequencies (e.g., C5--E5--G5 $\approx 523, 659, 784$\,Hz) before emitting the matrix. \textsc{ASCII-Art} on 7B reduces parse rate to $60\%$ ($p=0.72$ vs.\ Direct) but avoids zero-grid collapse on parsed items ($f_0$ error $510$\,Hz vs.\ $1156$\,Hz).
+\item \textbf{Steep Acoustic Physics Hierarchy (Figure~\ref{fig:heatmap}):} \texttt{Qwen2.5-14B (Physics-CoT)} strongly recovers \emph{Pure Tones \& Octaves} ($r_{\text{spec}}=+0.692$, $r_{\text{GL}}=+0.661$, $83.3\%$ blinded accuracy) and \emph{Major/Minor Triads} ($r_{\text{spec}}=+0.295$, $r_{\text{GL}}=+0.357$, $58.3\%$ blinded accuracy, up from $0.0\%$ without CoT), and partially recovers \emph{Rhythmic Percussion} ($r_{\text{spec}}=+0.125$, Onset F1 $=0.37$, drawing vertical broadband stripes).
+\item \textbf{Two Distinct Failure Modes (Figure~\ref{fig:gallery}):} First, autoregressive row-by-row text generation struggles to coordinate \emph{diagonal 2D trajectories} for sirens and Doppler pass-bys ($r_{\text{spec}}=+0.049$, sweep trajectory $r=+0.20$). Second, on \emph{Vowel Formants}, 14B-CoT achieves $304$\,Hz F1/F2 peak error (approaching the $190$\,Hz Oracle floor; e.g., placing /i/ F2 near $2250$\,Hz), yet scores $r_{\text{spec}}=+0.001$ and $0\%$ blinded accuracy because it draws razor-thin 1-bin lines without realistic $1/f$ glottal formant skirts—whereas the flat \textsc{Pink-Noise ($1/f$)} control scores $r=+0.78$ on vowels purely from spectral tilt!
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_category_heatmap.png}
+\caption{\textbf{Category-level acoustic hierarchy and physical frequency errors.} Left: $r_{\text{spec}}$ heatmap revealing strong tonal/chord priors and the $1/f$ vowel tilt effect. Right: 14B-CoT cuts fundamental $f_0$ error to $219$\,Hz and vowel F1/F2 error to $304$\,Hz.}
+\label{fig:heatmap}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig3_spectrogram_gallery.png}
+\caption{\textbf{Qualitative $16\times 24$ spectrogram gallery.} Ground truth (left), \texttt{Qwen2.5-14B Physics-CoT} (center), and Griffin--Lim reconstruction (right) across all five categories.}
+\label{fig:gallery}
+\end{figure}
+
+\subsection{Part B: Zero-Gradient Ridge Bridge, Anisotropy, and LOCO Collapse}
+Table~\ref{tab:part_b} and Figure~\ref{fig:part_b} present the \texttt{openai/whisper-small} $\to$ \texttt{Qwen2.5-7B-Instruct} closed-form Ridge bridge results on the 100 held-out test clips (Whisper direct linear probe upper bound $=100.0\%$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\textbf{Part B Layer Sweep (Whisper-small $\to$ Qwen2.5-7B, 0 gradients).} Aniso: raw pairwise cosine; cCos: mean-centered test cosine; ZS: in-subspace prototype accuracy; LOCO: unseen-class transfer.}
+\label{tab:part_b}
+\begin{tabular}{rrrrrrr}
+\toprule
+\textbf{Layer} & \textbf{Aniso} & \textbf{cCos} & \textbf{Shuf cCos} & \textbf{ZS} & \textbf{R@5} & \textbf{LOCO} \\
+\midrule
+0  & 0.670 & 0.938 & 0.027 & 100\% & 88\% & 1\% \\
+4  & 0.999 & 0.980 & 0.142 & 65\%  & 94\% & 18\% \\
+8  & 0.999 & 0.979 & 0.143 & 64\%  & 95\% & 19\% \\
+12 & 0.999 & 0.980 & 0.143 & 64\%  & 93\% & 20\% \\
+14 & 0.999 & 0.981 & 0.143 & 64\%  & 94\% & 20\% \\
+16 & 0.999 & 0.982 & 0.143 & 64\%  & 93\% & 21\% \\
+20 & 0.998 & 0.985 & 0.146 & 64\%  & 93\% & 21\% \\
+24 & 0.990 & 0.986 & 0.146 & 76\%  & 99\% & 14\% \\
+28 & 0.893 & 0.987 & 0.102 & 100\% & 97\% & 4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_part_b_ridge_bridge.png}
+\caption{\textbf{Part B zero-gradient Ridge bridge diagnostics.} (A) Mid-layer anisotropy reaches $0.999$; after mean-centering, aligned cosine rises to $0.987$ vs.\ $0.102$ shuffled. (B) In-subspace ZS-Proto ($100\%$ at L0/L28), R@5 ($99\%$ at L24), and L12 Hook-Gen ($82\%$) contrast sharply with LOCO unseen-class collapse ($\le 21\%$). (C) $\lambda$ sweep at Layer 14.}
+\label{fig:part_b}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig5_bidirectional_comparison.png}
+\caption{\textbf{Bidirectional asymmetry across acoustic categories.} Part A excels on tonal/harmonic physics; Part B Hook-Gen excels on broadband vowels, sirens, percussion, and tones ($95\text{--}100\%$) while confusing chords with tones ($15\%$) and collapsing on LOCO unseen classes.}
+\label{fig:bidir}
+\end{figure}
+
+Our three primary Part B findings are:
+\begin{enumerate}
+\item \textbf{Anisotropy Must Be Centered:} Raw pairwise cosine across captions in Qwen2.5-7B layers 4--20 is $0.998\text{--}0.999$. Without mean-centering, uncentered CV selects under-regularized $\lambda=1$ and causes naive hook injection to fail ($46\%$ vs.\ $68\%$ shuffled). Mean-centering exposes true alignment ($0.938 \to 0.987$ vs.\ $0.027\text{--}0.146$ shuffled) and cleanly selects $\lambda=50\text{--}100$.
+\item \textbf{82.0\% Zero-Gradient Generative Hearing:} Injecting 8 variance-matched, in-context aligned Layer-12 residual slots lets frozen \texttt{Qwen2.5-7B-Instruct} classify and caption held-out audio at \textbf{82.0\%} accuracy (vs.\ $35.0\%$ shuffled, $20\%$ chance): $100\%$ on pure tones, sirens, and vowels, $95\%$ on percussion, and $15\%$ on chords (confused with pure tones because both are steady multi-sine spectra).
+\item \textbf{LOCO Unseen-Class Collapse ($\le 21.0\%$):} Under Leave-One-Category-Out evaluation, accuracy on the held-out 5th category drops to $1\%\text{--}21\%$ (at or below chance) across every layer—except partial $70\%$ transfer on \texttt{chord\_triad} at L12 where its spectral subspace overlaps \texttt{pure\_tone\_octave} (Figure~\ref{fig:bidir}).
+\end{enumerate}
+
+\section{Discussion \& Limitations}
+Comparing Part A and Part B reveals a fundamental asymmetry (Figure~\ref{fig:bidir}). Pure text-only LLMs (Part A) encode explicit symbolic acoustics—harmonic ratios, musical note frequencies, and textbook formant targets—that emerge at 14B scale with \textsc{Physics-CoT}, but struggle with 2D diagonal spatial coordination and broadband spectral envelopes. Conversely, a zero-gradient Ridge bridge from a frozen audio encoder (Part B) instantly gives a frozen 7B LLM $82\%$ generative hearing on broadband categories, yet acts strictly as an in-subspace linear lookup: it cannot extrapolate to an acoustic category absent from calibration data \citep{linearbridges2026multimodal}.
+
+\textbf{Limitations:} Our Part A grid uses linear $150$\,Hz bins ($150\text{--}2400$\,Hz), which quantizes closely spaced lower-octave chord notes and omits high-frequency sibilants; future work should compare log-mel axes and larger reasoning models (32B--72B). Part B uses synthetic acoustic primitives with controlled SNR; extending LOCO tests to open-world environmental audio (AudioCaps/ESC-50) is an important next step.
+
+\section{Conclusion}
+Text-only LLMs are not completely deaf to acoustic physics: at 14B scale with \textsc{Physics-CoT}, \texttt{Qwen2.5-14B-Instruct} zero-shot draws spectrograms whose Griffin--Lim waveforms correlate significantly with real audio ($r_{\text{GL}}=+0.248$, $p=0.0002$) and double chance accuracy on a blinded acoustic classifier ($40.0\%$, $83.3\%$ on pure tones). Meanwhile, zero-gradient closed-form Ridge alignment from frozen Whisper-small into frozen \texttt{Qwen2.5-7B} achieves $82.0\%$ generative captioning once mid-layer anisotropy ($0.999$) is mean-centered—but LOCO controls ($\le 21\%$) prove that zero-gradient linear bridges do not generalize outside their calibration subspace.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
